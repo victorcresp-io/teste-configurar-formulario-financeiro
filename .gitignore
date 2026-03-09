@@ -40,3 +40,10 @@ htmlcov/
 
 # mypy
 .mypy_cache/
+
+# Google Cloud Credentials (NUNCA commit isso!)
+*.json
+!package*.json
+service-account*.json
+*-service-account.json
+*credentials*.json

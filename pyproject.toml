@@ -1,0 +1,29 @@
+[project]
+name = "gastos-financeiros"
+version = "0.1.0"
+description = "Formulário para registro de gastos financeiros com integração BigQuery"
+requires-python = ">=3.11"
+dependencies = [
+    "flask>=3.0.0",
+    "google-cloud-bigquery>=3.11.0",
+    "python-dotenv>=1.0.0",
+    "wtforms>=3.1.0",
+    "flask-wtf>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-flask>=1.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --cov=src --cov-report=html --cov-report=term"
