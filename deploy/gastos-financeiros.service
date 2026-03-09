@@ -1,0 +1,25 @@
+[Unit]
+Description=Gastos Financeiros Flask Application
+After=network.target
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+
+WorkingDirectory=/var/www/gastos-financeiros
+Environment="PATH=/var/www/gastos-financeiros/venv/bin"
+ExecStart=/var/www/gastos-financeiros/venv/bin/gunicorn --workers 2 --threads 4 --bind 0.0.0.0:5000 src.app:create_app()
+
+Restart=always
+RestartSec=10s
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Environment file
+EnvironmentFile=/etc/gastos-financeiros/.env
+
+[Install]
+WantedBy=multi-user.target
